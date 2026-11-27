@@ -1,0 +1,24 @@
+# Metric contract. Every number on screen and in the copilot comes from src/lib/metrics.ts
+# which implements these definitions for one as-of date (end of day, Asia/Kolkata).
+grain: "As-of snapshot: records with timestamp <= selected day 23:59:59.999 IST; latest version per entity"
+populations:
+  outreach_attempts:   { unit: attempt,     rule: "distinct attempt_id with a root touch (outreach_sent, introduction_received, web_inbound)" }
+  contacts_reached:    { unit: contact,     rule: "distinct contact_id with a root touch" }
+  brands_reached:      { unit: brand,       rule: "distinct brand_id with a root touch" }
+  brands_replied:      { unit: brand,       rule: "distinct brand with any 'replied' event (positive, neutral, not_interested, wrong_contact)" }
+  brands_positive:     { unit: brand,       rule: "distinct brand with a positive reply" }
+  brands_meeting_held: { unit: brand,       rule: "distinct brand with a meeting_held event" }
+  brands_qualified:    { unit: brand,       rule: "latest qualification version = qualified" }
+  brands_with_opportunity: { unit: brand,   rule: "distinct brand with an opportunity created <= cutoff" }
+  confirmed_partnerships:  { unit: opportunity, rule: "latest opportunity version stage = partner_confirmed" }
+  confirmed_value_inr:     { unit: INR,     rule: "sum of confirmed_value_inr on latest versions with stage partner_confirmed; reported value, not cash" }
+  open_opportunities:      { unit: opportunity, rule: "latest stage not in partner_confirmed, lost, withdrawn" }
+  leaks:                   { unit: brand,   rule: "qualified brands with no opportunity; warm = qualification source channel introduction or web_inbound" }
+pre_festival:
+  rule: "interactions with occurred_at >= event_starts_at are excluded from pre-festival metrics"
+attribution:
+  interactions: "sponsor_campaign_id on the interaction"
+  qualification: "sponsor_campaign_id on the latest qualification version"
+  opportunities: "originating sponsor_campaign_id at creation (never overwritten)"
+  activations: "association only - never causal"
+labels: [observed, modelled, entered]

@@ -1,0 +1,17 @@
+# Scale / change / stop rules evaluated per sponsor campaign at the selected as-of date.
+# Evaluated top to bottom; first match wins. Population = opportunities that the
+# campaign originated (originating campaign at creation).
+min_evidence:
+  brands_reached: 8          # fewer -> "insufficient evidence", no verdict
+  opportunities: 3
+scale:
+  min_wins: 3
+  min_win_rate_of_closed: 0.6   # confirmed / (confirmed + lost + withdrawn)
+stop:
+  max_wins: 0
+  min_opportunities: 6          # >= 6 opportunities and still 0 wins
+  max_live_late_stage_open: 1   # and at most 1 NON-STALE deal in proposal_sent/negotiating
+change:
+  description: "Anything with evidence that is neither scale nor stop"
+leak:
+  min_qualified_without_opportunity: 2   # campaign gets a 'convert leaks' action

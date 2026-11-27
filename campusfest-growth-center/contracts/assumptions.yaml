@@ -1,0 +1,15 @@
+# Editable defaults. Seeded into the `assumptions` table; the Cash screen and the
+# copilot's what-if tool can override them. Every value here is an ASSUMPTION, not data.
+- { key: advance_share,          value: 0.5,  kind: cash,  label: "Share of deal value invoiced as advance at signing" }
+- { key: advance_due_days,       value: 7,    kind: cash,  label: "Advance due N days after confirmation" }
+- { key: advance_reliability,    value: 0.9,  kind: cash,  label: "Probability an advance is paid on time" }
+- { key: balance_reliability,    value: 0.7,  kind: cash,  label: "Probability the balance is paid on time" }
+- { key: payment_terms_days,     value: 30,   kind: cash,  label: "Balance terms (Net N days from confirmation)" }
+- { key: improved_terms_days,    value: 15,   kind: cash,  label: "Balance terms under the 'advance-first' policy (idea I3)" }
+- { key: improved_advance_due_days, value: 2, kind: cash, label: "Advance due N days after confirmation under advance-first (idea I3)" }
+- { key: in_kind_counts_as_cash, value: 0,    kind: cash,  label: "1 = treat in-kind value as cash (default 0, never)" }
+- { key: cash_goal_inr,          value: 2500000, kind: goal, label: "Our own cash-collected-before-festival goal (INR)" }
+- { key: budget_inr,             value: 150000,  kind: plan, label: "Growth budget available for the five ideas (INR)" }
+- { key: team_hours,             value: 220,     kind: plan, label: "Team hours available until the festival" }
+- { key: stale_days,             value: 14,   kind: ops,   label: "Opportunity with no update for N days is stale" }
+- { key: stale_discount,         value: 0.5,  kind: ops,   label: "Forecast weight applied to a stale open deal's win probability" }

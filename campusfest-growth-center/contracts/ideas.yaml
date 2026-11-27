@@ -1,0 +1,54 @@
+# The five ranked bets (Slide 2). Contribution formulas live in src/lib/allocate.ts and
+# use LIVE metrics (warm win rate, average deal size, leak count) plus the inputs below.
+# Inputs marked assumed are assumptions; the rest is computed from data on read.
+ideas:
+  - id: I1
+    confidence: 0.8
+    name: Warm-leak conversion sprint
+    concept: Every qualified brand without an opportunity gets a tailored proposal within 72h (warm leads first).
+    cost_inr: 10000
+    team_hours: 40
+    timeline_days: 10
+    inputs: { leak_to_opportunity_base: 0.6, leak_to_opportunity_stretch: 0.8, cold_leak_discount: 0.4 }
+    kpis: [proposals sent within 72h, leak count, warm win rate]
+  - id: I2
+    confidence: 0.6
+    name: Alumni + creator referral engine
+    concept: Bring-a-brand bounty for alumni and creators; the only channels that have produced wins.
+    cost_inr: 60000
+    team_hours: 60
+    timeline_days: 21
+    inputs: { new_intros_base: 12, new_intros_stretch: 24, intro_to_opportunity: 0.5 }
+    kpis: [intros per week, intro to opportunity rate, days intro to confirmation]
+  - id: I3
+    confidence: 0.7
+    name: Advance-first payment terms
+    concept: 50% advance at signing (7 days), balance Net 15 and due before the festival, for every new and open deal.
+    cost_inr: 0
+    team_hours: 15
+    timeline_days: 3
+    inputs: { applies_to_existing_share_base: 0.3, applies_to_existing_share_stretch: 0.6 }
+    kpis: [advance collected within 7 days, share of contracts on new terms]
+  - id: I4
+    confidence: 0.4
+    name: Tiered packages + activation upsell
+    concept: Offer confirmed sponsors an attendee-campaign activation add-on (Gold tier).
+    cost_inr: 30000
+    team_hours: 35
+    timeline_days: 14
+    inputs: { upsell_take_rate_base: 0.2, upsell_take_rate_stretch: 0.35, upsell_value_share: 0.3 }
+    kpis: [upsell conversations, take rate, average uplift]
+  - id: I5
+    confidence: 0.4
+    name: Partner-form inbound boost
+    concept: Sponsor deck + landing page + LinkedIn retargeting that drives brands to the partner form.
+    cost_inr: 50000
+    team_hours: 30
+    timeline_days: 14
+    inputs: { new_inbound_base: 6, new_inbound_stretch: 12, inbound_to_opportunity: 0.45 }
+    kpis: [form submissions per week, submission to qualified rate]
+rejected:
+  - name: More cold email / LinkedIn / revival volume
+    reason: 33 opportunities from these campaigns produced 0 confirmed partnerships in the data.
+  - name: Paid brand-awareness ads
+    reason: No spend or attribution data to measure it; long payback relative to a 4-week window.
